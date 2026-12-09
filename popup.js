@@ -6,11 +6,16 @@ const saveButton = document.getElementById("save");
 const resetButton = document.getElementById("reset");
 const copyTabTitleButton = document.getElementById("copy-tab-title");
 const copyStatusText = document.getElementById("copy-status");
+const darkModeInput = document.getElementById("plm-dark-mode-enabled");
+const darkModeStatusText = document.getElementById("dark-mode-status");
+const darkModeThemeInput = document.getElementById("plm-dark-mode-theme");
+const darkModeThemeStatusText = document.getElementById("dark-mode-theme-status");
 const bomCostFeaturesInput = document.getElementById("bom-cost-features-enabled");
 const featureStatusText = document.getElementById("feature-status");
 const itemBomFeaturesInput = document.getElementById("item-bom-features-enabled");
 const itemBomFeatureStatusText = document.getElementById("item-bom-feature-status");
 let savedUrls = { production: null, sandbox: null };
+const darkModeThemeOptions = ['object-specific', 'purple', 'orange', 'blue', 'green'];
 
 function escapeHtml(value) {
 	return value.replace(/[&<>"']/g, (character) => ({
@@ -83,9 +88,15 @@ chrome.storage.sync.get([
 	'appUrls',
 	'pendingAppUrls',
 	'mainUrl',
+	'plmDarkModeEnabled',
+	'plmDarkModeTheme',
 	'bomCostRollupFeaturesEnabled',
 	'itemBomFeaturesEnabled'
-]).then(({ appUrls, pendingAppUrls, mainUrl, bomCostRollupFeaturesEnabled, itemBomFeaturesEnabled }) => {
+]).then(({ appUrls, pendingAppUrls, mainUrl, plmDarkModeEnabled, plmDarkModeTheme, bomCostRollupFeaturesEnabled, itemBomFeaturesEnabled }) => {
+	darkModeInput.checked = plmDarkModeEnabled === true;
+	darkModeThemeInput.value = darkModeThemeOptions.includes(plmDarkModeTheme)
+		? plmDarkModeTheme
+		: 'object-specific';
 	bomCostFeaturesInput.checked = bomCostRollupFeaturesEnabled !== false;
 	itemBomFeaturesInput.checked = itemBomFeaturesEnabled !== false;
 	try {
@@ -111,6 +122,44 @@ chrome.storage.sync.get([
 		showStatus('A saved database URL is invalid. Enter both URLs again.', true);
 	}
 }).catch(() => showStatus('Could not load the saved site setting.', true));
+
+darkModeInput.addEventListener('change', async () => {
+	const previousValue = !darkModeInput.checked;
+	darkModeInput.disabled = true;
+	darkModeStatusText.textContent = 'Saving setting...';
+	darkModeStatusText.style.color = '#3f5657';
+	try {
+		await chrome.storage.sync.set({
+			plmDarkModeEnabled: darkModeInput.checked
+		});
+		darkModeStatusText.textContent = 'Setting saved. Open PLM pages will update immediately.';
+	} catch (error) {
+		darkModeInput.checked = previousValue;
+		darkModeStatusText.textContent = error.message || 'Could not save this setting.';
+		darkModeStatusText.style.color = '#a12622';
+	} finally {
+		darkModeInput.disabled = false;
+	}
+});
+
+darkModeThemeInput.addEventListener('change', async () => {
+	const previousValue = darkModeThemeInput.value;
+	darkModeThemeInput.disabled = true;
+	darkModeThemeStatusText.textContent = 'Saving theme...';
+	darkModeThemeStatusText.style.color = '#3f5657';
+	try {
+		await chrome.storage.sync.set({
+			plmDarkModeTheme: darkModeThemeInput.value
+		});
+		darkModeThemeStatusText.textContent = 'Theme saved. With dark mode enabled, open PLM pages update immediately.';
+	} catch (error) {
+		darkModeThemeInput.value = previousValue;
+		darkModeThemeStatusText.textContent = error.message || 'Could not save this theme.';
+		darkModeThemeStatusText.style.color = '#a12622';
+	} finally {
+		darkModeThemeInput.disabled = false;
+	}
+});
 
 bomCostFeaturesInput.addEventListener('change', async () => {
 	const previousValue = !bomCostFeaturesInput.checked;

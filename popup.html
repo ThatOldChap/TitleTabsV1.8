@@ -42,7 +42,7 @@
             margin-bottom: 6px;
             font-weight: 600;
         }
-        input {
+        input, select {
             box-sizing: border-box;
             width: 100%;
             padding: 9px 10px;
@@ -52,7 +52,7 @@
             color: inherit;
             font: inherit;
         }
-        input:focus {
+        input:focus, select:focus {
             border-color: #087e75;
             outline: 2px solid #087e7533;
         }
@@ -117,6 +117,22 @@
         <input id="production-url" name="production-url" type="url" placeholder="https://plm.company.com/LiveDatabase/" autocomplete="url" required>
         <label for="sandbox-url" style="margin-top: 12px">Sandbox Database URL</label>
         <input id="sandbox-url" name="sandbox-url" type="url" placeholder="https://plm.company.com/SandboxDatabase/" autocomplete="url" required>
+        <label class="feature-setting" for="plm-dark-mode-enabled">
+            <input id="plm-dark-mode-enabled" type="checkbox">
+            Enable PLM dark mode
+        </label>
+        <p class="feature-description">Applies a dark appearance across the configured PLM pages while preserving the navigation and main app header.</p>
+        <p id="dark-mode-status" role="status" aria-live="polite"></p>
+        <label for="plm-dark-mode-theme">Dark mode accent theme</label>
+        <select id="plm-dark-mode-theme">
+            <option value="object-specific">Object-specific accents</option>
+            <option value="purple">Charcoal + purple</option>
+            <option value="orange">Charcoal + orange</option>
+            <option value="blue">Charcoal + blue</option>
+            <option value="green">Charcoal + green</option>
+        </select>
+        <p class="feature-description">Choose one accent for all PLM pages, or keep distinct accents for each object type. Changes apply to open pages immediately.</p>
+        <p id="dark-mode-theme-status" role="status" aria-live="polite"></p>
         <label class="feature-setting" for="bom-cost-features-enabled">
             <input id="bom-cost-features-enabled" type="checkbox" checked>
             Enable BOM Cost Rollup enhancements
