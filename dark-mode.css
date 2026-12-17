@@ -1640,16 +1640,20 @@
 				border-color: var(--omnify-dark-warning-border) !important;
 				color: var(--omnify-dark-warning-text) !important;
 			}
+			html[data-omnify-title-tabs-dark-mode] #CPMainPage_dgProposedBOM [data-omnify-bom-field-check-highlight-original-background][style*="rgb(226, 240, 217)" i],
+			html[data-omnify-title-tabs-dark-mode] #CPMainPage_dgProposedBOM [data-omnify-bom-field-check-total-row] > td[style*="rgb(226, 240, 217)" i],
 			html[data-omnify-title-tabs-dark-mode] #CPMainPage_dgBOM [data-bom-cost-status-original-background][style*="rgb(226, 240, 217)" i] {
 				background-color: var(--omnify-dark-success) !important;
 				border-color: var(--omnify-dark-success-border) !important;
 				color: var(--omnify-dark-success-text) !important;
 			}
+			html[data-omnify-title-tabs-dark-mode] #CPMainPage_dgProposedBOM [data-omnify-bom-field-check-highlight-original-background][style*="rgb(244, 204, 204)" i],
 			html[data-omnify-title-tabs-dark-mode] #CPMainPage_dgBOM [data-bom-cost-status-original-background][style*="rgb(244, 204, 204)" i] {
 				background-color: var(--omnify-dark-danger) !important;
 				border-color: var(--omnify-dark-danger-border) !important;
 				color: var(--omnify-dark-danger-text) !important;
 			}
+			html[data-omnify-title-tabs-dark-mode] #CPMainPage_dgProposedBOM [data-omnify-bom-field-check-highlight-original-background][style*="rgb(255, 242, 204)" i],
 			html[data-omnify-title-tabs-dark-mode] #CPMainPage_dgBOM [data-bom-cost-status-original-background][style*="rgb(255, 242, 204)" i] {
 				background-color: var(--omnify-dark-warning) !important;
 				border-color: var(--omnify-dark-warning-border) !important;
