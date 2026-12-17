@@ -197,642 +197,7 @@ function applyDarkMode(enabled, theme = darkModeTheme) {
 		root.style.removeProperty(DARK_MODE_HEADER_TEXT_PROPERTY);
 	}
 	root.toggleAttribute('data-omnify-title-tabs-dark-mode', enabled);
-	if (!document.getElementById(DARK_MODE_STYLE_ID)) {
-		const style = document.createElement('style');
-		style.id = DARK_MODE_STYLE_ID;
-		style.textContent = `
-			html[data-omnify-title-tabs-dark-mode] {
-				color-scheme: dark;
-				--omnify-dark-background: #191919;
-				--omnify-dark-surface: #242424;
-				--omnify-dark-control: #303030;
-				--omnify-dark-border: #505050;
-				--omnify-dark-text: #ededed;
-				--omnify-dark-link: #a9c8ef;
-				--omnify-dark-accent: #35516f;
-				--omnify-dark-header: var(--omnify-dark-link);
-				--omnify-dark-header-text: var(--omnify-dark-text);
-				--color100: var(--omnify-dark-background);
-				--color200: var(--omnify-dark-surface);
-				background: var(--omnify-dark-background) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] body {
-				background-color: var(--omnify-dark-background) !important;
-				color: var(--omnify-dark-text) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] .NavigationPaneBackgroundHeader {
-				background: var(--omnify-dark-background) !important;
-				color: var(--omnify-dark-text) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] .NavigationPaneBackgroundHeader .CommonHeaderText {
-				color: var(--omnify-dark-text) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] #omnifyTitleTabsQuickSearchButtons .omnify-title-tabs-quick-search-button {
-				background-color: var(--omnify-dark-control) !important;
-				border-color: var(--omnify-dark-border) !important;
-				color: var(--omnify-dark-text) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] #omnifyTitleTabsQuickSearchButtons .omnify-title-tabs-quick-search-button:hover,
-			html[data-omnify-title-tabs-dark-mode] #omnifyTitleTabsQuickSearchButtons .omnify-title-tabs-quick-search-button:focus-visible {
-				background-color: var(--omnify-dark-accent) !important;
-				border-color: var(--omnify-dark-accent) !important;
-				box-shadow: 0 0 0 2px rgba(169, 200, 239, 0.25) !important;
-				color: var(--omnify-dark-text) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] .SearchWidgetBorder,
-			html[data-omnify-title-tabs-dark-mode] .CommonSearchBox,
-			html[data-omnify-title-tabs-dark-mode] .CommonSearchTextBox,
-			html[data-omnify-title-tabs-dark-mode] .NavigationPaneBackgroundRightDiv input,
-			html[data-omnify-title-tabs-dark-mode] .NavigationPaneBackgroundRightDiv select {
-				background-color: var(--omnify-dark-control) !important;
-				border-color: var(--omnify-dark-border) !important;
-				color: var(--omnify-dark-text) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] .CommonSearchText {
-				color: var(--omnify-dark-text) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] .CommonSearchTextBox::placeholder {
-				color: #aeb9c6 !important;
-				opacity: 1;
-			}
-			html[data-omnify-title-tabs-dark-mode] #div_nar_menu,
-			html[data-omnify-title-tabs-dark-mode] #div_nar_con,
-			html[data-omnify-title-tabs-dark-mode] #CPMenuBar_frmNavPanel_divMainNav1,
-			html[data-omnify-title-tabs-dark-mode] #divMainHeadIcon,
-			html[data-omnify-title-tabs-dark-mode] .NavigationPaneBackground {
-				background-color: var(--omnify-dark-surface) !important;
-				color: var(--omnify-dark-text) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] #div_nar_menu table,
-			html[data-omnify-title-tabs-dark-mode] #div_nar_menu td,
-			html[data-omnify-title-tabs-dark-mode] .NavigationPaneBackground table,
-			html[data-omnify-title-tabs-dark-mode] .NavigationPaneBackground td {
-				background-color: transparent !important;
-				border-color: var(--omnify-dark-border) !important;
-				color: var(--omnify-dark-text) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] .NavigationPaneBackgroundActive {
-				background-color: transparent !important;
-				border-left-color: transparent !important;
-				color: var(--omnify-dark-text) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] .NavigationPaneBackgroundActive:hover {
-				background-color: var(--omnify-dark-control) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] .NavigationPaneSearchBackgroundActive {
-				border-left-color: var(--omnify-dark-link) !important;
-				color: var(--omnify-dark-text) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] .NavigationPaneBackgroundActive.Selected {
-				background-color: var(--omnify-dark-accent) !important;
-				border-left-color: var(--omnify-dark-link) !important;
-				color: #f0f5fb !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] .NavigationPaneBackgroundSplitter {
-				background-color: var(--omnify-dark-accent) !important;
-				color: var(--omnify-dark-text) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] .NavigationPaneBackgroundSplitter:hover {
-				background-color: var(--omnify-dark-control) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] .NavigationPaneBackgroundActive.Selected td {
-				color: #f0f5fb !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] .ObjectCountLabel {
-				background-color: var(--omnify-dark-accent) !important;
-				color: #f0f5fb !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] .NavigationPaneBackground .svg-icon-fill,
-			html[data-omnify-title-tabs-dark-mode] #div_nar_menu .svg-icon-fill {
-				fill: var(--omnify-dark-link) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] .RecentItemLink,
-			html[data-omnify-title-tabs-dark-mode] .RecentItemLink:visited {
-				color: var(--omnify-dark-link) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] .RecentItemLink:hover {
-				color: var(--omnify-dark-text) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] #divMainPages [id*="frmSubTitleCommon"][id*="Header"],
-			html[data-omnify-title-tabs-dark-mode] .ObjectHeader {
-				background-color: var(--omnify-dark-header) !important;
-				border-bottom: 2px solid var(--omnify-dark-border) !important;
-				box-shadow: none !important;
-				color: var(--omnify-dark-header-text) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] .ObjectHeader input,
-			html[data-omnify-title-tabs-dark-mode] .ObjectHeader select,
-			html[data-omnify-title-tabs-dark-mode] .ObjectHeader textarea {
-				background-color: var(--omnify-dark-control) !important;
-				border-color: var(--omnify-dark-border) !important;
-				color: var(--omnify-dark-text) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] #divMainPages,
-			html[data-omnify-title-tabs-dark-mode] #divMainPageContent,
-			html[data-omnify-title-tabs-dark-mode] [class*="CommonBackground"]:not(.ObjectHeader),
-			html[data-omnify-title-tabs-dark-mode] [class*="CommonHeightBackground"]:not(.ObjectHeader),
-			html[data-omnify-title-tabs-dark-mode] #divMainPageContent [class*="ContentDiv"],
-			html[data-omnify-title-tabs-dark-mode] #divMainPageContent [class*="DivHeight"] {
-				background-color: var(--omnify-dark-background) !important;
-				color: var(--omnify-dark-text) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] #divMainPageContent .ContentDiv {
-				border-top: 0 !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] #divMainPageContent table {
-				background-color: transparent !important;
-				color: var(--omnify-dark-text) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] #divMainPageContent tr:not(.Header) > td:not([style*="background" i]):not([style*="color" i]):not(.RedlineIsData):not(.RedlineWasData):not(.Header):not(.TDHeader):not(.title-textbar) {
-				border-color: var(--omnify-dark-border) !important;
-				color: var(--omnify-dark-text) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] #divMainPageContent .Header,
-			html[data-omnify-title-tabs-dark-mode] #divMainPageContent .TDHeader,
-			html[data-omnify-title-tabs-dark-mode] #divMainPageContent .title-textbar,
-			html[data-omnify-title-tabs-dark-mode] #divMainPageContent tr.Header > td,
-			html[data-omnify-title-tabs-dark-mode] #divMainPageContent tr.Header > th,
-			html[data-omnify-title-tabs-dark-mode] #divMainPageContent th {
-				background-color: var(--omnify-dark-accent) !important;
-				border-color: var(--omnify-dark-border) !important;
-				color: var(--omnify-dark-text) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] #divMainPageContent .Header *,
-			html[data-omnify-title-tabs-dark-mode] #divMainPageContent .TDHeader *,
-			html[data-omnify-title-tabs-dark-mode] #divMainPageContent .title-textbar *,
-			html[data-omnify-title-tabs-dark-mode] #divMainPageContent tr.Header > td *,
-			html[data-omnify-title-tabs-dark-mode] #divMainPageContent tr.Header > th *,
-			html[data-omnify-title-tabs-dark-mode] #divMainPageContent th * {
-				color: var(--omnify-dark-text) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] #CPMainPage_divRedlinePages,
-			html[data-omnify-title-tabs-dark-mode] #CPMainPage_divRedlinePages > .DivHeightContent100,
-			html[data-omnify-title-tabs-dark-mode] [id^="CPMainPage_divRedlinePages_Page"] {
-				background: var(--omnify-dark-background) !important;
-				border-color: var(--omnify-dark-border) !important;
-				color: var(--omnify-dark-text) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] .RedlineBackground,
-			html[data-omnify-title-tabs-dark-mode] .RedlineContentDiv {
-				background-color: var(--omnify-dark-background) !important;
-				border-color: var(--omnify-dark-border) !important;
-				color: var(--omnify-dark-text) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] .RedlineBackground .RedlineNavDiv,
-			html[data-omnify-title-tabs-dark-mode] .RedlineBackground .NavBarMenuTree,
-			html[data-omnify-title-tabs-dark-mode] .RedlineBackground #CPMainPage_td_nav_affected_items {
-				background-color: var(--omnify-dark-surface) !important;
-				border-color: var(--omnify-dark-border) !important;
-				color: var(--omnify-dark-text) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] .RedlineBackground table,
-			html[data-omnify-title-tabs-dark-mode] .RedlineContentDiv table {
-				background-color: transparent !important;
-				border-color: var(--omnify-dark-border) !important;
-				color: var(--omnify-dark-text) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] .RedlineBackground tr:not(.Header) > td:not([style*="background" i]):not([style*="color" i]):not(.RedlineIsData):not(.RedlineWasData):not(.Header):not(.TDHeader):not(.title-textbar),
-			html[data-omnify-title-tabs-dark-mode] .RedlineContentDiv tr:not(.Header) > td:not([style*="background" i]):not([style*="color" i]):not(.RedlineIsData):not(.RedlineWasData):not(.Header):not(.TDHeader):not(.title-textbar) {
-				border-color: var(--omnify-dark-border) !important;
-				color: var(--omnify-dark-text) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] .RedlineContentDiv .GeneralTable,
-			html[data-omnify-title-tabs-dark-mode] [id^="CPMainPage_divRedlinePages_Page"] .GeneralTable,
-			html[data-omnify-title-tabs-dark-mode] #CPMainPage_frmBOMChanges_dgRedlines_BOMChanges_All,
-			html[data-omnify-title-tabs-dark-mode] #CPMainPage_frmBOMChanges_dgRedlines_BOMChanges_Item {
-				border-collapse: collapse !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] .RedlineContentDiv .GeneralTable > tbody > tr:nth-child(odd):not(.Header),
-			html[data-omnify-title-tabs-dark-mode] [id^="CPMainPage_divRedlinePages_Page"] .GeneralTable > tbody > tr:nth-child(odd):not(.Header),
-			html[data-omnify-title-tabs-dark-mode] #CPMainPage_frmBOMChanges_dgRedlines_BOMChanges_All > tbody > tr:nth-child(odd):not(.Header),
-			html[data-omnify-title-tabs-dark-mode] #CPMainPage_frmBOMChanges_dgRedlines_BOMChanges_Item > tbody > tr:nth-child(odd):not(.Header) {
-				background-color: var(--omnify-dark-surface) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] .RedlineContentDiv .GeneralTable > tbody > tr:nth-child(even):not(.Header),
-			html[data-omnify-title-tabs-dark-mode] [id^="CPMainPage_divRedlinePages_Page"] .GeneralTable > tbody > tr:nth-child(even):not(.Header),
-			html[data-omnify-title-tabs-dark-mode] #CPMainPage_frmBOMChanges_dgRedlines_BOMChanges_All > tbody > tr:nth-child(even):not(.Header),
-			html[data-omnify-title-tabs-dark-mode] #CPMainPage_frmBOMChanges_dgRedlines_BOMChanges_Item > tbody > tr:nth-child(even):not(.Header) {
-				background-color: var(--omnify-dark-control) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] .RedlineContentDiv .GeneralTable > tbody > tr:nth-child(odd):not(.Header) > td:not(.Header):not(.TDHeader):not(.title-textbar),
-			html[data-omnify-title-tabs-dark-mode] [id^="CPMainPage_divRedlinePages_Page"] .GeneralTable > tbody > tr:nth-child(odd):not(.Header) > td:not(.Header):not(.TDHeader):not(.title-textbar),
-			html[data-omnify-title-tabs-dark-mode] #CPMainPage_frmBOMChanges_dgRedlines_BOMChanges_All > tbody > tr:nth-child(odd):not(.Header) > td:not(.Header):not(.TDHeader):not(.title-textbar),
-			html[data-omnify-title-tabs-dark-mode] #CPMainPage_frmBOMChanges_dgRedlines_BOMChanges_Item > tbody > tr:nth-child(odd):not(.Header) > td:not(.Header):not(.TDHeader):not(.title-textbar) {
-				background-color: var(--omnify-dark-surface) !important;
-				border: 1px solid var(--omnify-dark-border) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] .RedlineContentDiv .GeneralTable > tbody > tr:nth-child(even):not(.Header) > td:not(.Header):not(.TDHeader):not(.title-textbar),
-			html[data-omnify-title-tabs-dark-mode] [id^="CPMainPage_divRedlinePages_Page"] .GeneralTable > tbody > tr:nth-child(even):not(.Header) > td:not(.Header):not(.TDHeader):not(.title-textbar),
-			html[data-omnify-title-tabs-dark-mode] #CPMainPage_frmBOMChanges_dgRedlines_BOMChanges_All > tbody > tr:nth-child(even):not(.Header) > td:not(.Header):not(.TDHeader):not(.title-textbar),
-			html[data-omnify-title-tabs-dark-mode] #CPMainPage_frmBOMChanges_dgRedlines_BOMChanges_Item > tbody > tr:nth-child(even):not(.Header) > td:not(.Header):not(.TDHeader):not(.title-textbar) {
-				background-color: var(--omnify-dark-control) !important;
-				border: 1px solid var(--omnify-dark-border) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] .RedlineBackground .Header,
-			html[data-omnify-title-tabs-dark-mode] .RedlineContentDiv .Header,
-			html[data-omnify-title-tabs-dark-mode] .RedlineBackground .TDHeader,
-			html[data-omnify-title-tabs-dark-mode] .RedlineContentDiv .TDHeader,
-			html[data-omnify-title-tabs-dark-mode] .RedlineBackground .title-textbar,
-			html[data-omnify-title-tabs-dark-mode] .RedlineContentDiv .title-textbar,
-			html[data-omnify-title-tabs-dark-mode] .RedlineBackground tr.Header > td,
-			html[data-omnify-title-tabs-dark-mode] .RedlineContentDiv tr.Header > td,
-			html[data-omnify-title-tabs-dark-mode] .RedlineBackground tr.Header > th,
-			html[data-omnify-title-tabs-dark-mode] .RedlineContentDiv tr.Header > th,
-			html[data-omnify-title-tabs-dark-mode] .RedlineBackground th,
-			html[data-omnify-title-tabs-dark-mode] .RedlineContentDiv th {
-				background-color: var(--omnify-dark-accent) !important;
-				border-color: var(--omnify-dark-border) !important;
-				color: var(--omnify-dark-text) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] .RedlineBackground .Header *,
-			html[data-omnify-title-tabs-dark-mode] .RedlineContentDiv .Header *,
-			html[data-omnify-title-tabs-dark-mode] .RedlineBackground .TDHeader *,
-			html[data-omnify-title-tabs-dark-mode] .RedlineContentDiv .TDHeader *,
-			html[data-omnify-title-tabs-dark-mode] .RedlineBackground .title-textbar *,
-			html[data-omnify-title-tabs-dark-mode] .RedlineContentDiv .title-textbar *,
-			html[data-omnify-title-tabs-dark-mode] .RedlineBackground tr.Header > td *,
-			html[data-omnify-title-tabs-dark-mode] .RedlineContentDiv tr.Header > td *,
-			html[data-omnify-title-tabs-dark-mode] .RedlineBackground tr.Header > th *,
-			html[data-omnify-title-tabs-dark-mode] .RedlineContentDiv tr.Header > th *,
-			html[data-omnify-title-tabs-dark-mode] .RedlineBackground th *,
-			html[data-omnify-title-tabs-dark-mode] .RedlineContentDiv th * {
-				color: var(--omnify-dark-text) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] .RedlineBackground a,
-			html[data-omnify-title-tabs-dark-mode] .RedlineContentDiv a {
-				color: var(--omnify-dark-link) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] .RedlineBackground select,
-			html[data-omnify-title-tabs-dark-mode] .RedlineContentDiv select {
-				background-color: var(--omnify-dark-control) !important;
-				border-color: var(--omnify-dark-border) !important;
-				color: var(--omnify-dark-text) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] .RedlineBackground select option,
-			html[data-omnify-title-tabs-dark-mode] .RedlineContentDiv select option {
-				background-color: var(--omnify-dark-surface) !important;
-				color: var(--omnify-dark-text) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] .RedlineBackground .ChangeSummary .icon-btn-with-txt-noborder,
-			html[data-omnify-title-tabs-dark-mode] .RedlineContentDiv .ChangeSummary .icon-btn-with-txt-noborder,
-			html[data-omnify-title-tabs-dark-mode] .RedlineBackground .ChangeSummary .icon-btn-with-txt-noborder *,
-			html[data-omnify-title-tabs-dark-mode] .RedlineContentDiv .ChangeSummary .icon-btn-with-txt-noborder * {
-				color: var(--omnify-dark-link) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] #CPMainPage_frmSignoff_dgSignoffPage_Stages,
-			html[data-omnify-title-tabs-dark-mode] #divMainPageContent #CPMainPage_frmSignoff_dgSignoffPage_Stages .Stage {
-				background-color: var(--omnify-dark-control) !important;
-				border-color: var(--omnify-dark-border) !important;
-				box-shadow: none !important;
-				color: var(--omnify-dark-text) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] #divMainPageContent #CPMainPage_frmSignoff_dgSignoffPage_Stages .Stage.Selected {
-				border-color: var(--omnify-dark-link) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] #divMainPageContent #CPMainPage_frmSignoff_dgSignoffPage_Stages .StageTable > tbody > tr > td {
-				background-color: var(--omnify-dark-surface) !important;
-				border-color: var(--omnify-dark-border) !important;
-				box-shadow: none !important;
-				color: var(--omnify-dark-text) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] #divMainPageContent #CPMainPage_frmSignoff_dgSignoffPage_Stages .StageTitle,
-			html[data-omnify-title-tabs-dark-mode] #divMainPageContent #CPMainPage_frmSignoff_dgSignoffPage_Stages .StageTitleText {
-				background-color: var(--omnify-dark-surface) !important;
-				border-color: var(--omnify-dark-border) !important;
-				box-shadow: none !important;
-				color: var(--omnify-dark-text) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] #divMainPageContent #CPMainPage_frmSignoff_dgSignoffPage_Stages .StageTitle {
-				border-bottom: 1px solid var(--omnify-dark-border) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] #divMainPageContent #CPMainPage_frmSignoff_dgSignoffPage_Stages td:has(.StageTitle) {
-				background-color: var(--omnify-dark-surface) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] #CPMainPage_frmSignoff_divObjectSignoff_SummaryPane .GroupAccordHeader160 {
-				background-color: var(--omnify-dark-surface) !important;
-				border-color: var(--omnify-dark-border) !important;
-				color: var(--omnify-dark-text) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] #CPMainPage_frmSignoff_divObjectSignoff_SummaryPane .GroupAccordHeader160 * {
-				color: var(--omnify-dark-text) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] #CPMainPage_frmSignoff_dgSignoffPage_Stages .PossibleStage,
-			html[data-omnify-title-tabs-dark-mode] #CPMainPage_frmSignoff_dgSignoffPage_Stages tr[id*="Stages_Next_"] > td {
-				background-color: var(--omnify-dark-control) !important;
-				border-color: var(--omnify-dark-border) !important;
-				color: var(--omnify-dark-text) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] #CPMainPage_frmSignoff_dgSignoffPage_Stages .stageNextImg {
-				filter: grayscale(1) brightness(1.7);
-			}
-			html[data-omnify-title-tabs-dark-mode] #CPMainPage_frmSignoff_dgSignoffPage_Stages .WorflowStageLink {
-				background-image: linear-gradient(90deg, var(--omnify-dark-border), var(--omnify-dark-border)) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] #CPMainPage_frmSignoff_dgSignoffPage_Stages .LightGreen,
-			html[data-omnify-title-tabs-dark-mode] #CPMainPage_frmSignoff_dgSignoffPage_Stages .LightGreenPane,
-			html[data-omnify-title-tabs-dark-mode] #CPMainPage_frmSignoff_dgSignoffPage_Stages .status_complete {
-				background-color: #244b32 !important;
-				border-color: #4f8e63 !important;
-				color: #e3f2e7 !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] #CPMainPage_frmSignoff_dgSignoffPage_Stages .RejectStage,
-			html[data-omnify-title-tabs-dark-mode] #CPMainPage_frmSignoff_dgSignoffPage_Stages .status_fail {
-				background-color: #4b2929 !important;
-				border-color: #8e4f4f !important;
-				color: #f2dddd !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] .SuccessPanel {
-				background: #244b32 !important;
-				border-color: #4f8e63 !important;
-				box-shadow: none !important;
-				color: #e3f2e7 !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] .SuccessPanel * {
-				background-color: transparent !important;
-				color: #e3f2e7 !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] #divMainPageContent td:has(#CPMainPage_frmSignoff_MessagePanel1_divObject_ToolbarMessage) {
-				background-color: transparent !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] #divMainPageContent .title-textbar .GeneralHead2 {
-				color: var(--omnify-dark-text) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] .AccordionContainer {
-				background: var(--omnify-dark-surface) !important;
-				border-top-color: var(--omnify-dark-accent) !important;
-				color: var(--omnify-dark-text) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] .MainContent,
-			html[data-omnify-title-tabs-dark-mode] .ContentPageBody {
-				background: var(--omnify-dark-surface) !important;
-				border-top-color: var(--omnify-dark-accent) !important;
-				color: var(--omnify-dark-text) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] .NewsTable {
-				background: var(--omnify-dark-surface) !important;
-				color: var(--omnify-dark-text) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] .NewsTable > tbody > tr:first-child > td:first-child {
-				border-top-color: var(--omnify-dark-accent) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] .White,
-			html[data-omnify-title-tabs-dark-mode] .WhiteBody,
-			html[data-omnify-title-tabs-dark-mode] [style*="background-color: white" i],
-			html[data-omnify-title-tabs-dark-mode] [style*="background-color: rgb(252, 252, 252)" i],
-			html[data-omnify-title-tabs-dark-mode] [style*="background-color: rgb(255, 255, 255)" i],
-			html[data-omnify-title-tabs-dark-mode] [style*="background-color: #fff;" i],
-			html[data-omnify-title-tabs-dark-mode] [style*="background: white" i],
-			html[data-omnify-title-tabs-dark-mode] [style*="background: rgb(252, 252, 252)" i],
-			html[data-omnify-title-tabs-dark-mode] [style*="background: rgb(255, 255, 255)" i],
-			html[data-omnify-title-tabs-dark-mode] [style*="background: #fff;" i] {
-				background: var(--omnify-dark-surface) !important;
-				border-color: var(--omnify-dark-border) !important;
-				color: var(--omnify-dark-text) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] #divMainPageContent table[id*="dg"]:not(#CPMainPage_frmSignoff_dgSignoffPage_Stages):not([id*="_table_NavLink_"]):not([id*="dgVendorItems_"]):not([id*="tblEditAction_"]):not(.DialogBarBackground table):not(.DialogBarBackgroundFloatRight table):not(dialog table):not([role="dialog"] table) > tbody > tr:nth-child(odd):not(.Header):not(:has(> .Header, > .TDHeader, > th)),
-			html[data-omnify-title-tabs-dark-mode] #divMainPageContent table[id*="dg"]:not(#CPMainPage_frmSignoff_dgSignoffPage_Stages):not([id*="_table_NavLink_"]):not([id*="dgVendorItems_"]):not([id*="tblEditAction_"]):not(.DialogBarBackground table):not(.DialogBarBackgroundFloatRight table):not(dialog table):not([role="dialog"] table) > tbody > tr:nth-child(odd):not(.Header):not(:has(> .Header, > .TDHeader, > th)) > td:not([style*="background" i]):not(.Header):not(.TDHeader):not(.title-textbar) {
-				background-color: var(--omnify-dark-surface) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] #divMainPageContent table[id*="dg"]:not(#CPMainPage_frmSignoff_dgSignoffPage_Stages):not([id*="_table_NavLink_"]):not([id*="dgVendorItems_"]):not([id*="tblEditAction_"]):not(.DialogBarBackground table):not(.DialogBarBackgroundFloatRight table):not(dialog table):not([role="dialog"] table) > tbody > tr:nth-child(even):not(.Header):not(:has(> .Header, > .TDHeader, > th)),
-			html[data-omnify-title-tabs-dark-mode] #divMainPageContent table[id*="dg"]:not(#CPMainPage_frmSignoff_dgSignoffPage_Stages):not([id*="_table_NavLink_"]):not([id*="dgVendorItems_"]):not([id*="tblEditAction_"]):not(.DialogBarBackground table):not(.DialogBarBackgroundFloatRight table):not(dialog table):not([role="dialog"] table) > tbody > tr:nth-child(even):not(.Header):not(:has(> .Header, > .TDHeader, > th)) > td:not([style*="background" i]):not(.Header):not(.TDHeader):not(.title-textbar) {
-				background-color: var(--omnify-dark-control) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] #divMainPageContent select,
-			html[data-omnify-title-tabs-dark-mode] .ObjectHeader select {
-				background-color: var(--omnify-dark-control) !important;
-				border-color: var(--omnify-dark-border) !important;
-				color: var(--omnify-dark-text) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] #divMainPageContent input,
-			html[data-omnify-title-tabs-dark-mode] #divMainPageContent select,
-			html[data-omnify-title-tabs-dark-mode] #divMainPageContent textarea,
-			html[data-omnify-title-tabs-dark-mode] #divMainPageContent button {
-				background-color: var(--omnify-dark-control) !important;
-				border-color: var(--omnify-dark-border) !important;
-				color: #f0f4f8 !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] :is(.DialogBarBackground, .DialogBarBackgroundFloatRight, dialog[open], [role="dialog"]) {
-				background-color: var(--omnify-dark-surface) !important;
-				border-color: var(--omnify-dark-border) !important;
-				color: var(--omnify-dark-text) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] :is(.DialogBarBackground, .DialogBarBackgroundFloatRight, dialog[open], [role="dialog"]) :is(.dialogbody, .dialogcontent, [id*="divExpandableTitlePanelContent"]) {
-				background-color: var(--omnify-dark-surface) !important;
-				border-color: var(--omnify-dark-border) !important;
-				color: var(--omnify-dark-text) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] :is(.DialogBarBackground, .DialogBarBackgroundFloatRight, dialog[open], [role="dialog"]) .SubHeaderBar,
-			html[data-omnify-title-tabs-dark-mode] :is(.DialogBarBackground, .DialogBarBackgroundFloatRight, dialog[open], [role="dialog"]) :is(.Header, .TDHeader, th, tr.Header > td, tr.Header > th) {
-				background-color: var(--omnify-dark-accent) !important;
-				border-color: var(--omnify-dark-border) !important;
-				color: #f0f4f8 !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] :is(.DialogBarBackground, .DialogBarBackgroundFloatRight, dialog[open], [role="dialog"]) .SubHeaderBar *,
-			html[data-omnify-title-tabs-dark-mode] :is(.DialogBarBackground, .DialogBarBackgroundFloatRight, dialog[open], [role="dialog"]) :is(.Header, .TDHeader, th, tr.Header > td, tr.Header > th) * {
-				color: #f0f4f8 !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] :is(.DialogBarBackground, .DialogBarBackgroundFloatRight, dialog[open], [role="dialog"]) .title-textbar,
-			html[data-omnify-title-tabs-dark-mode] #divMainPageContent :is(.DialogBarBackground, .DialogBarBackgroundFloatRight, dialog[open], [role="dialog"]) .title-textbar {
-				background-color: var(--omnify-dark-surface) !important;
-				border-color: var(--omnify-dark-border) !important;
-				border-bottom: 1px solid var(--omnify-dark-accent) !important;
-				color: var(--omnify-dark-text) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] :is(.DialogBarBackground, .DialogBarBackgroundFloatRight, dialog[open], [role="dialog"]) .title-textbar *,
-			html[data-omnify-title-tabs-dark-mode] #divMainPageContent :is(.DialogBarBackground, .DialogBarBackgroundFloatRight, dialog[open], [role="dialog"]) .title-textbar * {
-				color: var(--omnify-dark-text) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] :is(.DialogBarBackground, .DialogBarBackgroundFloatRight, dialog[open], [role="dialog"]) table {
-				background-color: transparent !important;
-				border-color: var(--omnify-dark-border) !important;
-				color: var(--omnify-dark-text) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] :is(.DialogBarBackground, .DialogBarBackgroundFloatRight, dialog[open], [role="dialog"]) td,
-			html[data-omnify-title-tabs-dark-mode] :is(.DialogBarBackground, .DialogBarBackgroundFloatRight, dialog[open], [role="dialog"]) th {
-				background-color: transparent !important;
-				border-color: var(--omnify-dark-border) !important;
-				color: var(--omnify-dark-text) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] :is(.DialogBarBackground, .DialogBarBackgroundFloatRight, dialog[open], [role="dialog"]) table[id*="dg"] > tbody > tr:nth-child(odd):not(.Header):not(:has(> .Header, > .TDHeader, > th)) > td:not(.Header):not(.TDHeader):not(.title-textbar),
-			html[data-omnify-title-tabs-dark-mode] :is(.DialogBarBackground, .DialogBarBackgroundFloatRight, dialog[open], [role="dialog"]) table[id*="dg"] > tbody > tr:nth-child(odd):not(.Header):not(:has(> .Header, > .TDHeader, > th)) {
-				background-color: var(--omnify-dark-surface) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] :is(.DialogBarBackground, .DialogBarBackgroundFloatRight, dialog[open], [role="dialog"]) table[id*="dg"] > tbody > tr:nth-child(even):not(.Header):not(:has(> .Header, > .TDHeader, > th)) > td:not(.Header):not(.TDHeader):not(.title-textbar),
-			html[data-omnify-title-tabs-dark-mode] :is(.DialogBarBackground, .DialogBarBackgroundFloatRight, dialog[open], [role="dialog"]) table[id*="dg"] > tbody > tr:nth-child(even):not(.Header):not(:has(> .Header, > .TDHeader, > th)) {
-				background-color: var(--omnify-dark-control) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] :is(.DialogBarBackground, .DialogBarBackgroundFloatRight, dialog[open], [role="dialog"]) input,
-			html[data-omnify-title-tabs-dark-mode] :is(.DialogBarBackground, .DialogBarBackgroundFloatRight, dialog[open], [role="dialog"]) select,
-			html[data-omnify-title-tabs-dark-mode] :is(.DialogBarBackground, .DialogBarBackgroundFloatRight, dialog[open], [role="dialog"]) textarea,
-			html[data-omnify-title-tabs-dark-mode] :is(.DialogBarBackground, .DialogBarBackgroundFloatRight, dialog[open], [role="dialog"]) button {
-				background-color: var(--omnify-dark-control) !important;
-				border-color: var(--omnify-dark-border) !important;
-				color: var(--omnify-dark-text) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] :is(.DialogBarBackground, .DialogBarBackgroundFloatRight, dialog[open], [role="dialog"]) button:hover {
-				background-color: var(--omnify-dark-accent) !important;
-				border-color: var(--omnify-dark-link) !important;
-				color: #ffffff !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] :is(.DialogBarBackground, .DialogBarBackgroundFloatRight, dialog[open], [role="dialog"]) a,
-			html[data-omnify-title-tabs-dark-mode] :is(.DialogBarBackground, .DialogBarBackgroundFloatRight, dialog[open], [role="dialog"]) a:visited {
-				color: var(--omnify-dark-link) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] :is(.DialogBarBackground, .DialogBarBackgroundFloatRight, dialog[open], [role="dialog"]) label {
-				color: var(--omnify-dark-text) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] :is(.DialogBarBackground, .DialogBarBackgroundFloatRight, dialog[open], [role="dialog"]) .LabelField {
-				color: var(--omnify-dark-text) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] .icon-border5-btn {
-				background: var(--omnify-dark-control, #303030) !important;
-				border-color: var(--omnify-dark-border, #505050) !important;
-				color: #ffffff !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] .icon-border5-btn .svg-icon-fill,
-			html[data-omnify-title-tabs-dark-mode] .icon-border5-btn .svg-icon-fill use {
-				fill: #ffffff !important;
-				color: #ffffff !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] .icon-border5-btn:hover {
-				background: var(--omnify-dark-accent, #315f8c) !important;
-				border-color: var(--omnify-dark-link, #a9c8ef) !important;
-				color: #ffffff !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] .icon-group:hover .icon-border5-btn,
-			html[data-omnify-title-tabs-dark-mode] .icon-group:hover .icon-dropdown2 {
-				background: var(--omnify-dark-accent) !important;
-				border-color: var(--omnify-dark-link) !important;
-				color: #ffffff !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] .icon-group:hover .svg-icon-fill,
-			html[data-omnify-title-tabs-dark-mode] .icon-group:hover .svg-icon-fill use {
-				fill: #ffffff !important;
-				color: #ffffff !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] td[id^="CPMainPage_frmBOM_tr_MainPage_BOM_Toolbar_Filter_"] .icon-dropdown2 {
-				background: var(--omnify-dark-control) !important;
-				border-color: var(--omnify-dark-border) !important;
-				color: #ffffff !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] td[id^="CPMainPage_frmBOM_tr_MainPage_BOM_Toolbar_Filter_"] .icon-dropdown2:hover {
-				background: var(--omnify-dark-accent) !important;
-				border-color: var(--omnify-dark-link) !important;
-				color: #ffffff !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] table[id*="frmBOM_dgItemBOM_Toolbar_"][id*="_table_NavLink_"] td[id*="_tdNavLinkImg_"] {
-				background: var(--omnify-dark-accent) !important;
-				border-color: var(--omnify-dark-border) !important;
-				color: #ffffff !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] table[id*="frmBOM_dgItemBOM_Toolbar_"][id*="_table_NavLink_"] td[id*="_tdNavLinkImg_"] .svg-icon-fill {
-				fill: #ffffff !important;
-				color: #ffffff !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] table[id*="frmBOM_dgItemBOM_Toolbar_"][id*="_table_NavLink_"] td[id*="_tdNavLinkImg_"] img {
-				filter: brightness(0) invert(1);
-			}
-			html[data-omnify-title-tabs-dark-mode] table[id*="frmBOM_dgItemBOM_Toolbar_"][id*="_table_NavLink_"] td:not([id*="_tdNavLinkImg_"]) {
-				background: var(--omnify-dark-surface) !important;
-				border-color: var(--omnify-dark-border) !important;
-				color: var(--omnify-dark-text) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] table[id*="frmBOM_dgItemBOM_Toolbar_"][id*="_table_NavLink_"]:hover,
-			html[data-omnify-title-tabs-dark-mode] table[id*="frmBOM_dgItemBOM_Toolbar_"][id*="_table_NavLink_"]:hover > tbody > tr > td {
-				background: var(--omnify-dark-accent) !important;
-				border-color: var(--omnify-dark-link) !important;
-				color: #ffffff !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] #divMainPageContent table[id*="frmBOM_dgItemBOM_Toolbar_"][id*="_table_NavLink_"]:hover {
-				background-color: var(--omnify-dark-accent) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] #divMainPageContent table[id*="frmBOM_dgItemBOM_Toolbar_"][id*="_table_NavLink_"]:hover > tbody > tr:not(.Header) > td:not([style*="background" i]):not([style*="color" i]):not(.RedlineIsData):not(.RedlineWasData):not(.Header):not(.TDHeader):not(.title-textbar):not([id*="_tdNavLinkImg_"]),
-			html[data-omnify-title-tabs-dark-mode] #divMainPageContent table[id*="frmBOM_dgItemBOM_Toolbar_"][id*="_table_NavLink_"]:hover > tbody > tr:not(.Header) > td:not([style*="background" i]):not([style*="color" i]):not(.RedlineIsData):not(.RedlineWasData):not(.Header):not(.TDHeader):not(.title-textbar):not([id*="_tdNavLinkImg_"]) * {
-				color: #ffffff !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] table[id*="frmBOM_dgItemBOM_Toolbar_"][id*="_table_NavLink_"]:hover .svg-icon-fill,
-			html[data-omnify-title-tabs-dark-mode] table[id*="frmBOM_dgItemBOM_Toolbar_"][id*="_table_NavLink_"]:hover .svg-icon-fill use {
-				fill: #ffffff !important;
-				color: #ffffff !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] table[id*="frmBOM_dgItemBOM_Toolbar_"][id*="_table_NavLink_"]:hover img {
-				filter: brightness(0) invert(1);
-			}
-			html[data-omnify-title-tabs-dark-mode] ul.HoverMenu,
-			html[data-omnify-title-tabs-dark-mode] ul.HoverMenu > li.HoverMenuMainBackground,
-			html[data-omnify-title-tabs-dark-mode] ul.HoverMenu > li.HoverMenuMainBackground > table,
-			html[data-omnify-title-tabs-dark-mode] ul.HoverMenu > li.HoverMenuMainBackground > table td {
-				background-color: var(--omnify-dark-accent) !important;
-				border-color: var(--omnify-dark-border) !important;
-				color: var(--omnify-dark-text) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] ul.HoverMenu .HoverMenuBackground,
-			html[data-omnify-title-tabs-dark-mode] ul.HoverMenu .HoverMenuBackground td,
-			html[data-omnify-title-tabs-dark-mode] ul.HoverMenu > li.HoverMenuMainBackground > ul.HoverMenuMainBackground,
-			html[data-omnify-title-tabs-dark-mode] ul.HoverMenu > li.HoverMenuMainBackground > ul.HoverMenuMainBackground li,
-			html[data-omnify-title-tabs-dark-mode] ul.HoverMenu > li.HoverMenuMainBackground > ul.HoverMenuMainBackground td {
-				background-color: var(--omnify-dark-surface) !important;
-				border-color: var(--omnify-dark-border) !important;
-				color: var(--omnify-dark-text) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] ul.HoverMenu > li.HoverMenuMainBackground:hover,
-			html[data-omnify-title-tabs-dark-mode] ul.HoverMenu > li.HoverMenuMainBackground:hover > table td {
-				background-color: var(--omnify-dark-accent) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] ul.HoverMenu > li.HoverMenuMainBackground > ul.HoverMenuMainBackground li:hover,
-			html[data-omnify-title-tabs-dark-mode] ul.HoverMenu > li.HoverMenuMainBackground > ul.HoverMenuMainBackground li:hover td {
-				background-color: var(--omnify-dark-control) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] ul.HoverMenu .HoverMenuMainBackground *,
-			html[data-omnify-title-tabs-dark-mode] ul.HoverMenu .HoverMenuBackground * {
-				color: var(--omnify-dark-text) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] ul.HoverMenu .svg-icon-fill {
-				fill: var(--omnify-dark-link) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] ul.HoverMenu img {
-				filter: brightness(0) saturate(100%) invert(82%) sepia(14%) saturate(791%) hue-rotate(178deg) brightness(100%) contrast(92%);
-			}
-			html[data-omnify-title-tabs-dark-mode] #omnify-standard-view,
-			html[data-omnify-title-tabs-dark-mode] #omnify-drawing-view,
-			html[data-omnify-title-tabs-dark-mode] #omnify-eco-standard-view,
-			html[data-omnify-title-tabs-dark-mode] #omnify-eco-drawing-view {
-				background-color: var(--omnify-dark-control) !important;
-				border: 1px solid var(--omnify-dark-border) !important;
-				border-radius: 3px !important;
-				box-shadow: none !important;
-				color: var(--omnify-dark-text) !important;
-				cursor: pointer;
-				font: 12px Arial, sans-serif !important;
-				padding: 4px 6px !important;
-				transition: background-color 120ms ease, border-color 120ms ease, box-shadow 120ms ease, color 120ms ease;
-			}
-			html[data-omnify-title-tabs-dark-mode] #omnify-standard-view[aria-pressed="true"],
-			html[data-omnify-title-tabs-dark-mode] #omnify-drawing-view[aria-pressed="true"],
-			html[data-omnify-title-tabs-dark-mode] #omnify-eco-standard-view[aria-pressed="true"],
-			html[data-omnify-title-tabs-dark-mode] #omnify-eco-drawing-view[aria-pressed="true"],
-			html[data-omnify-title-tabs-dark-mode] #omnify-standard-view:hover,
-			html[data-omnify-title-tabs-dark-mode] #omnify-drawing-view:hover,
-			html[data-omnify-title-tabs-dark-mode] #omnify-eco-standard-view:hover,
-			html[data-omnify-title-tabs-dark-mode] #omnify-eco-drawing-view:hover,
-			html[data-omnify-title-tabs-dark-mode] #omnify-standard-view:focus-visible,
-			html[data-omnify-title-tabs-dark-mode] #omnify-drawing-view:focus-visible,
-			html[data-omnify-title-tabs-dark-mode] #omnify-eco-standard-view:focus-visible,
-			html[data-omnify-title-tabs-dark-mode] #omnify-eco-drawing-view:focus-visible {
-				background-color: var(--omnify-dark-accent) !important;
-				border-color: var(--omnify-dark-accent) !important;
-				box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.18) !important;
-				color: var(--omnify-dark-text) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] #divMainPageContent a {
-				color: var(--omnify-dark-link) !important;
-			}
-			html[data-omnify-title-tabs-dark-mode] #divMainPageContent .GeneralHead2 {
-				color: var(--omnify-dark-text) !important;
-			}
-		`;
-		(document.head || document.documentElement).appendChild(style);
-	}
+
 	applyDarkModeToDocument(document);
 }
 
@@ -3037,12 +2402,13 @@ function updateBomCostsContributorHighlight(table) {
 			const scale = maximum > 0
 				? scaling === 'linear' ? amount / maximum : Math.log1p(amount) / Math.log1p(maximum)
 				: 0;
-			const background = interpolateBomCostColor(scale);
-			cell.style.backgroundColor = `rgb(${background.join(', ')})`;
-			cell.style.color = getBomCostContributorTextColor(background);
+			const background = interpolateBomCostColor(scale, darkModeEnabled);
+			const priority = darkModeEnabled ? 'important' : '';
+			cell.style.setProperty('background-color', `rgb(${background.join(', ')})`, priority);
+			cell.style.setProperty('color', getBomCostContributorTextColor(background), priority);
 		}
 	}
-	highlightBomCostsStatusValues(table);
+	if (!enabled || !darkModeEnabled) highlightBomCostsStatusValues(table);
 }
 
 function clearBomCostsStatusHighlight(table) {
@@ -3122,9 +2488,9 @@ function setBomCostsStatusHighlight(cell, color) {
 	cell.style.color = getBomCostContributorTextColorFromHex(color);
 }
 
-function interpolateBomCostColor(scale) {
-	const low = [255, 255, 255];
-	const high = [160, 35, 45];
+function interpolateBomCostColor(scale, useDarkPalette = false) {
+	const low = useDarkPalette ? [36, 36, 36] : [255, 255, 255];
+	const high = useDarkPalette ? [201, 47, 61] : [160, 35, 45];
 	const channels = low.map((channel, index) =>
 		Math.round(channel + (high[index] - channel) * scale)
 	);
@@ -3285,9 +2651,10 @@ function updateBomCostsLeadTimeDelta(table, headerRow, totalsRow) {
 			deltaCell = lastCell.cloneNode(false);
 			deltaCell.removeAttribute('id');
 			deltaCell.style.width = '';
-			deltaCell.dataset.bomCostColumnKey = normalizeBomColumnName(BOM_LEAD_TIME_DELTA_COLUMN);
 		}
-		setBomCostsCellDefaultBackground(table, row, deltaCell);
+		deltaCell.dataset.bomCostColumnKey = normalizeBomColumnName(BOM_LEAD_TIME_DELTA_COLUMN);
+		delete deltaCell.dataset.bomCostDeltaSign;
+		clearBomCostsCellBackground(deltaCell);
 
 		if (row === headerRow) {
 			deltaCell.textContent = BOM_LEAD_TIME_DELTA_COLUMN;
@@ -3311,6 +2678,7 @@ function updateBomCostsLeadTimeDelta(table, headerRow, totalsRow) {
 				}
 				deltaCell.textContent = `${difference > 0 ? '+' : '-'}${formatLeadTime(String(Math.abs(difference)))}`;
 				deltaCell.style.color = difference > 0 ? 'red' : 'green';
+				deltaCell.dataset.bomCostDeltaSign = difference > 0 ? 'positive' : 'negative';
 			}
 		}
 		if (deltaCell !== lastCell.nextElementSibling) lastCell.after(deltaCell);
@@ -3365,7 +2733,7 @@ function updateBomCostsUomColumn(table, includeUom, headerRow, totalsRow) {
 			anchorCell.after(costUomCell);
 		}
 		if (purchaseCell) {
-			setBomCostsCellDefaultBackground(table, row, costUomCell);
+			clearBomCostsCellBackground(costUomCell);
 		}
 	}
 }
@@ -3395,14 +2763,14 @@ function updateBomCostsUnitDelta(table, includeUnitDelta, headerRow, totalsRow) 
 			deltaCell = purchaseCell.cloneNode(false);
 			deltaCell.removeAttribute('id');
 			deltaCell.style.width = '';
-			deltaCell.dataset.bomCostColumnKey = normalizeBomColumnName(BOM_COST_UNIT_DELTA_COLUMN);
 			deltaCell.textContent = row === headerRow ? BOM_COST_UNIT_DELTA_COLUMN : '';
 		}
+		deltaCell.dataset.bomCostColumnKey = normalizeBomColumnName(BOM_COST_UNIT_DELTA_COLUMN);
 
 		if (purchaseCell && deltaCell !== purchaseCell.nextElementSibling) {
 			purchaseCell.after(deltaCell);
 		}
-		setBomCostsCellDefaultBackground(table, row, deltaCell);
+		clearBomCostsCellBackground(deltaCell);
 		if (row === headerRow || row === totalsRow) {
 			if (row === totalsRow && deltaCell.textContent) deltaCell.textContent = '';
 			continue;
@@ -3421,9 +2789,8 @@ function updateBomCostsUnitDelta(table, includeUnitDelta, headerRow, totalsRow) 
 	}
 }
 
-function setBomCostsCellDefaultBackground(table, row, cell) {
-	const referenceCell = getBomCostsCell(table, row, 'Part Number') || row.cells[0];
-	if (referenceCell) cell.style.backgroundColor = getComputedStyle(referenceCell).backgroundColor;
+function clearBomCostsCellBackground(cell) {
+	cell.style.backgroundColor = '';
 }
 
 function updateBomCostsDelta(table, includeDelta, headerRow, totalsRow) {
@@ -3456,12 +2823,14 @@ function updateBomCostsDelta(table, includeDelta, headerRow, totalsRow) {
 		} else {
 			deltaCell.dataset.bomCostDelta = 'true';
 		}
+		deltaCell.dataset.bomCostColumnKey = normalizeBomColumnName(BOM_COST_DELTA_COLUMN);
+		delete deltaCell.dataset.bomCostDeltaSign;
 
 		const purchaseCell = getBomCostsCell(table, row, 'EXT. PURCHASE COST (CAD)');
 		if (purchaseCell && deltaCell !== purchaseCell.nextElementSibling) {
 			purchaseCell.after(deltaCell);
 		}
-		setBomCostsCellDefaultBackground(table, row, deltaCell);
+		clearBomCostsCellBackground(deltaCell);
 		if (row === headerRow || row === totalsRow) continue;
 
 		const designValue = parseCurrencyValue(getBomCostsCell(table, row, 'EXT. DESIGN COST (CAD)')?.textContent);
@@ -3469,6 +2838,7 @@ function updateBomCostsDelta(table, includeDelta, headerRow, totalsRow) {
 		if (designValue === null || purchaseValue === null) {
 			if (deltaCell.textContent) deltaCell.textContent = '';
 			if (deltaCell.style.color) deltaCell.style.color = '';
+			delete deltaCell.dataset.bomCostDeltaSign;
 			continue;
 		}
 		setBomCostsDeltaValue(deltaCell, purchaseValue - designValue);
@@ -3486,9 +2856,10 @@ function updateBomCostsDelta(table, includeDelta, headerRow, totalsRow) {
 		: null;
 	if (totalDeltaCell && designTotal !== null && purchaseTotal !== null) {
 		setBomCostsDeltaValue(totalDeltaCell, purchaseTotal - designTotal);
-	} else if (totalDeltaCell && totalDeltaCell.textContent) {
-		totalDeltaCell.textContent = '';
-		totalDeltaCell.style.color = '';
+	} else if (totalDeltaCell) {
+		if (totalDeltaCell.textContent) totalDeltaCell.textContent = '';
+		if (totalDeltaCell.style.color) totalDeltaCell.style.color = '';
+		delete totalDeltaCell.dataset.bomCostDeltaSign;
 	}
 }
 
@@ -3507,6 +2878,9 @@ function setBomCostsDeltaValue(cell, value) {
 	const color = value < 0 ? 'green' : value > 0 ? 'red' : '';
 	if (cell.textContent !== text) cell.textContent = text;
 	if (cell.style.color !== color) cell.style.color = color;
+	if (value < 0) cell.dataset.bomCostDeltaSign = 'negative';
+	else if (value > 0) cell.dataset.bomCostDeltaSign = 'positive';
+	else delete cell.dataset.bomCostDeltaSign;
 }
 
 function updateBomCostsCostColumns(table, headerRow, totalsRow, { unit, extended }) {
@@ -3935,6 +3309,11 @@ function startTitleUpdates() {
 				? changes[DARK_MODE_SETTING].newValue === true
 				: document.documentElement.hasAttribute('data-omnify-title-tabs-dark-mode');
 			applyDarkMode(enabled, darkModeTheme);
+			const bomCostsTable = document.querySelector(SELECTORS.bomCostsTable);
+			if (bomCostsTable &&
+				document.querySelector('#bom-cost-contributor-highlight')?.checked) {
+				updateBomCostsContributorHighlight(bomCostsTable);
+			}
 		}
 		const path = window.location.pathname.toLowerCase();
 		if (changes[BOM_COST_FEATURES_SETTING] &&

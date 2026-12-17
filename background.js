@@ -1,5 +1,30 @@
 const REDIRECT_RULE_ID = 1;
 const APP_NAMES = ['production', 'sandbox'];
+const DARK_MODE_STYLE_ID = 'omnify-title-tabs-dark-mode-style';
+
+async function getDarkModeStyleText() {
+	const response = await fetch(chrome.runtime.getURL('dark-mode.css'), { cache: 'no-store' });
+	if (!response.ok) throw new Error('Could not load dark-mode.css.');
+	return response.text();
+}
+
+async function injectDarkModeStyle(tabId) {
+	const styleText = await getDarkModeStyleText();
+	await chrome.scripting.executeScript({
+		target: { tabId },
+		world: 'ISOLATED',
+		func: (styleId, cssText) => {
+			let style = document.getElementById(styleId);
+			if (!style) {
+				style = document.createElement('style');
+				style.id = styleId;
+				(document.head || document.documentElement).appendChild(style);
+			}
+			style.textContent = cssText;
+		},
+		args: [DARK_MODE_STYLE_ID, styleText]
+	});
+}
 
 function parseConfiguredAppUrl(value, appName) {
 	try {
@@ -125,6 +150,11 @@ async function injectIntoTab(tabId, tabUrl, configuredApps) {
 					attachToPageRequestManager();
 				}
 			});
+		}
+		try {
+			await injectDarkModeStyle(tabId);
+		} catch (error) {
+			console.error('Could not inject the PLM dark-mode stylesheet:', error);
 		}
 		await chrome.scripting.executeScript({
 			target: { tabId },
